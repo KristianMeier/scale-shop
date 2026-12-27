@@ -2,25 +2,125 @@
   {
     "step": 1,
     "name": "Before any change",
-    "measuredAt": "2026-12-27T21:04:50.366Z",
+    "measuredAt": "2026-12-27T21:45:49.916Z",
     "levels": [
       {
         "connections": 1,
-        "requestsPerSecond": 9.2,
-        "p95Ms": 810,
+        "requestsPerSecond": 7.7,
+        "p95Ms": 813,
         "errors": 0
       },
       {
         "connections": 100,
-        "requestsPerSecond": 24.6,
-        "p95Ms": 8753,
-        "errors": 12
+        "requestsPerSecond": 16,
+        "p95Ms": 10000,
+        "errors": 21
       },
       {
         "connections": 1000,
         "requestsPerSecond": 47.4,
         "p95Ms": 10000,
-        "errors": 944
+        "errors": 958
+      }
+    ]
+  },
+  {
+    "step": 2,
+    "name": "Database",
+    "measuredAt": "2026-12-27T21:46:57.669Z",
+    "levels": [
+      {
+        "connections": 1,
+        "requestsPerSecond": 9.7,
+        "p95Ms": 810,
+        "errors": 0
+      },
+      {
+        "connections": 100,
+        "requestsPerSecond": 27.6,
+        "p95Ms": 8524,
+        "errors": 7
+      },
+      {
+        "connections": 1000,
+        "requestsPerSecond": 44.9,
+        "p95Ms": 10000,
+        "errors": 928
+      }
+    ]
+  },
+  {
+    "step": 3,
+    "name": "Caching",
+    "measuredAt": "2026-12-27T21:48:01.193Z",
+    "levels": [
+      {
+        "connections": 1,
+        "requestsPerSecond": 12.5,
+        "p95Ms": 815,
+        "errors": 0
+      },
+      {
+        "connections": 100,
+        "requestsPerSecond": 342.6,
+        "p95Ms": 1197,
+        "errors": 0
+      },
+      {
+        "connections": 1000,
+        "requestsPerSecond": 448.2,
+        "p95Ms": 10000,
+        "errors": 568
+      }
+    ]
+  },
+  {
+    "step": 4,
+    "name": "Background jobs",
+    "measuredAt": "2026-12-27T21:49:05.255Z",
+    "levels": [
+      {
+        "connections": 1,
+        "requestsPerSecond": 603.6,
+        "p95Ms": 19,
+        "errors": 0
+      },
+      {
+        "connections": 100,
+        "requestsPerSecond": 500.9,
+        "p95Ms": 427,
+        "errors": 0
+      },
+      {
+        "connections": 1000,
+        "requestsPerSecond": 352.6,
+        "p95Ms": 10000,
+        "errors": 601
+      }
+    ]
+  },
+  {
+    "step": 5,
+    "name": "Three copies",
+    "measuredAt": "2026-12-27T21:50:20.897Z",
+    "levels": [
+      {
+        "connections": 1,
+        "requestsPerSecond": 208.2,
+        "p95Ms": 16,
+        "errors": 0
+      },
+      {
+        "connections": 100,
+        "requestsPerSecond": 543.2,
+        "p95Ms": 486,
+        "errors": 0
+      },
+      {
+        "connections": 1000,
+        "requestsPerSecond": 868.8,
+        "p95Ms": 4643,
+        "errors": 286
       }
     ]
   }
