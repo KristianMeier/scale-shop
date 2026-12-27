@@ -1,0 +1,27 @@
+[
+  {
+    "step": 1,
+    "name": "Before any change",
+    "measuredAt": "2026-12-27T21:04:50.366Z",
+    "levels": [
+      {
+        "connections": 1,
+        "requestsPerSecond": 9.2,
+        "p95Ms": 810,
+        "errors": 0
+      },
+      {
+        "connections": 100,
+        "requestsPerSecond": 24.6,
+        "p95Ms": 8753,
+        "errors": 12
+      },
+      {
+        "connections": 1000,
+        "requestsPerSecond": 47.4,
+        "p95Ms": 10000,
+        "errors": 944
+      }
+    ]
+  }
+]

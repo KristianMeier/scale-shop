@@ -1,0 +1,88 @@
+# Starts the whole shop. Slide 14 shows the finished picture.
+# Use "npm run step -- 1" to change step: it sets STEP and NGINX_CONF for you.
+x-app: &app
+  build: .
+  image: scale-shop
+  environment: &env
+    STEP: ${STEP:-5}
+    DATABASE_URL: postgres://shop:shop@postgres:5432/shop
+    REDIS_URL: redis://redis:6379
+  volumes:
+    - ./results.json:/app/results.json:ro
+  depends_on:
+    setup:
+      condition: service_completed_successfully
+  # Every copy gets the same small slice of CPU, so extra copies make a
+  # visible difference on one computer (slide 12).
+  cpus: 0.5
+  healthcheck:
+    test: ["CMD", "wget", "-qO-", "http://127.0.0.1:3000/health"]
+    interval: 2s
+    timeout: 5s
+    retries: 30
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    # Leaves CPU for the load test, which runs on the same computer.
+    cpus: 4
+    shm_size: 256mb
+    environment:
+      POSTGRES_USER: shop
+      POSTGRES_PASSWORD: shop
+      POSTGRES_DB: shop
+    volumes:
+      - ./db/schema.sql:/docker-entrypoint-initdb.d/1-schema.sql:ro
+      - ./db/seed.sql:/docker-entrypoint-initdb.d/2-seed.sql:ro
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      # -h 127.0.0.1 only answers when the seed is finished.
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U shop"]
+      interval: 2s
+      retries: 100
+
+  redis:
+    image: redis:8-alpine
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 2s
+      retries: 30
+
+  # Runs once: adds or removes the index, then stops.
+  setup:
+    build: .
+    image: scale-shop
+    command: node src/setup.js
+    environment: *env
+    depends_on:
+      postgres: { condition: service_healthy }
+      redis: { condition: service_healthy }
+
+  app1:
+    <<: *app
+    environment: { <<: *env, COPY_NAME: copy-1 }
+  app2:
+    <<: *app
+    environment: { <<: *env, COPY_NAME: copy-2 }
+  app3:
+    <<: *app
+    environment: { <<: *env, COPY_NAME: copy-3 }
+
+  worker:
+    <<: *app
+    command: node src/worker.js
+    healthcheck: { disable: true }
+
+  nginx:
+    image: nginx:stable-alpine
+    ports:
+      - "127.0.0.1:8080:80"
+    volumes:
+      - ./nginx/${NGINX_CONF:-three-copies}.conf:/etc/nginx/nginx.conf:ro
+    depends_on:
+      app1: { condition: service_healthy }
+      app2: { condition: service_healthy }
+      app3: { condition: service_healthy }
+
+volumes:
+  pgdata:

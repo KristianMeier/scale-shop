@@ -1,0 +1,8 @@
+node_modules/
+.env
+# Private source material: slides and the original prompt
+reference/
+references/
+# Temporary copies of the repo that the agents work in
+.claude/worktrees/
+.claude/settings.local.json
