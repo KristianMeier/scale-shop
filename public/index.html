@@ -1,1 +1,36 @@
-<!doctype html><title>scale-shop</title><p>The dashboard agent builds this page in phase 2.</p>
+<!doctype html>
+<!-- The one page of the shop: buttons to try it, and the load test results. Slides 5 and 15. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>scale-shop</title>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <main>
+    <h1>scale-shop</h1>
+    <p id="step" class="muted"></p>
+
+    <section>
+      <h2>Shop</h2>
+      <p class="muted">Press a button. See how long it took and which copy of the app answered.</p>
+      <div id="buttons"></div>
+      <table>
+        <thead>
+          <tr><th>Button</th><th>Answer</th><th class="number">Time</th><th>Answered by</th></tr>
+        </thead>
+        <tbody id="calls"></tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>Results</h2>
+      <p class="muted">Requests/s: higher is better. p95 (95 of 100 requests were faster than this)
+        and errors: lower is better. A request that takes over 10 seconds counts as an error.</p>
+      <div id="results"><p>Reading the results...</p></div>
+    </section>
+  </main>
+</body>
+</html>
