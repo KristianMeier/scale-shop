@@ -7,7 +7,8 @@ export async function afterOrderBefore(db, order) {
   await sendEmail(db, order);
 }
 
-// After: put a job in the queue. Owner: jobs. Empty until phase 2.
+// After: put a job in the queue and answer the customer at once. The worker does the rest.
+// The job id comes from the order, so adding the same order twice gives only one job.
 export async function afterOrderAfter(queue, order) {
-  throw new Error('Not built yet');
+  await queue.add('after-order', order, { jobId: `order-${order.id}` });
 }
