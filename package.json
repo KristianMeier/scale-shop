@@ -9,6 +9,8 @@
   },
   "scripts": {
     "start": "docker compose up --build",
+    "before": "node scripts/step.js 1",
+    "after": "node scripts/step.js 5",
     "step": "node scripts/step.js",
     "load": "node load/run.js",
     "load:all": "node load/all.js",

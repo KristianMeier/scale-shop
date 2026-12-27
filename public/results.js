@@ -1,4 +1,6 @@
 // Draws the load test results: one table with bars per number of connections. Slide 15.
+import { beforeAfter } from './before-after.js';
+
 const LEVELS = [1000, 100, 1]; // the biggest test comes first
 const EMPTY = 'No results yet. Run "npm run load", then reload this page.';
 
@@ -51,7 +53,8 @@ function levelTable(doc, results, connections) {
 
 export function renderResults(doc, container, results) {
   if (results.length === 0) return container.replaceChildren(element(doc, 'p', EMPTY));
-  container.replaceChildren(...LEVELS.flatMap((connections) => {
+  const summary = beforeAfter(doc, results);
+  container.replaceChildren(...summary, ...LEVELS.flatMap((connections) => {
     const word = connections === 1 ? 'connection' : 'connections';
     const title = `${show(connections)} ${word} at the same time`;
     return [element(doc, 'h3', title), levelTable(doc, results, connections)];
