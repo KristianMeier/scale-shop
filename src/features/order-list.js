@@ -11,7 +11,16 @@ export async function listOrdersBefore(db, customerId) {
   return rows;
 }
 
-// After: 3 columns, 20 orders. Owner: database. Empty until phase 2.
+// After: 3 columns, 20 orders. Owner: database.
+// ORDER BY ... DESC puts the newest order first, and LIMIT stops at 20.
 export async function listOrdersAfter(db, customerId) {
-  throw new Error('Not built yet');
+  const { rows } = await db.query(
+    `SELECT id, order_date, total
+     FROM orders
+     WHERE customer_id = $1
+     ORDER BY order_date DESC
+     LIMIT 20`,
+    [customerId],
+  );
+  return rows;
 }
