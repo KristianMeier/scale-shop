@@ -3,6 +3,7 @@
 x-app: &app
   build: .
   image: scale-shop
+  init: true # Lets the containers stop quickly.
   environment: &env
     STEP: ${STEP:-5}
     DATABASE_URL: postgres://shop:shop@postgres:5432/shop
