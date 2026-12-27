@@ -4,7 +4,13 @@ A small web shop that starts slow and gets fast in five steps. Every step is mea
 
 Made for people who can read JavaScript but are seeing Redis, queues, database indexes and load balancers for the first time.
 
-> **Video:** _link coming soon_
+## Watch it in 35 seconds
+
+[![The finished shop: a load balancer, three copies, Redis, a database, a queue and a worker](video/poster.png)](video/scale-shop-explained.mp4)
+
+Click the picture to play the video. The voice is computer-made.
+
+> **YouTube video:** _link coming soon_
 
 ## Before and after
 

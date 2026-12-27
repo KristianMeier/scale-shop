@@ -6,5 +6,5 @@ references/
 # Temporary copies of the repo that the agents work in
 .claude/worktrees/
 .claude/settings.local.json
-# Videos are published elsewhere, not kept in the repo
-video/
+# Working files for the video. The video itself is in the repo
+video/source/
