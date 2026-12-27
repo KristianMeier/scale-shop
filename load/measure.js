@@ -28,8 +28,18 @@ export function runLevel(url, connections, seconds) {
         errors: result.errors + result.non2xx, // errors already includes timeouts
       });
     });
-    test.on('response', (client, status, bytes, time) => times.push(time));
+    // Only real answers count. A fast error page must not make p95 look better.
+    test.on('response', (client, status, bytes, time) => {
+      if (status >= 200 && status < 300) times.push(time);
+    });
   });
+}
+
+// Requests from the last level may still be waiting for the database. New ones stand
+// behind them in line, so when these are answered (one per copy), the line is empty.
+async function waitForLeftovers(url) {
+  const ask = () => fetch(`${url}/customers/1/orders`).then((response) => response.text());
+  await Promise.all([ask(), ask(), ask()]);
 }
 
 export async function measureAllLevels(url) {
@@ -37,6 +47,7 @@ export async function measureAllLevels(url) {
   await runLevel(url, WARM_UP.connections, WARM_UP.seconds);
   const levels = [];
   for (const connections of LEVELS) {
+    await waitForLeftovers(url);
     console.log(`Testing with ${connections} connection(s) for ${SECONDS} seconds...`);
     levels.push(await runLevel(url, connections, SECONDS));
   }

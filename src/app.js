@@ -11,11 +11,11 @@ const isCartId = (value) => typeof value === 'string' && /^[\w-]{1,64}$/.test(va
 
 export function createApp({ config, db, redis, queue, cart, copyName }) {
   const app = express();
-  app.use(express.json());
   app.use((req, res, next) => {
     res.set('X-Served-By', copyName);
     next();
   });
+  app.use(express.json());
 
   app.get('/health', (req, res) => res.json({ step: config.step }));
 
@@ -60,5 +60,12 @@ export function createApp({ config, db, redis, queue, cart, copyName }) {
 
   app.get('/results.json', (req, res) => res.sendFile('results.json', { root: '.' }));
   app.use(express.static('public'));
+
+  // Express sends every error here, for example a body that is not valid JSON.
+  app.use((error, req, res, next) => {
+    const status = error.status ?? 500;
+    if (status === 500) console.error(error);
+    res.status(status).json({ error: status === 500 ? 'Something went wrong' : 'Bad request' });
+  });
   return app;
 }

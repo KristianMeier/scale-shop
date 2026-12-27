@@ -16,7 +16,8 @@ CREATE TABLE orders (
   note             text NOT NULL
 );
 
--- One row per order, so one order can never get two emails (slide 11).
+-- One row per order, so the same order is never recorded as sent twice (slide 11).
+-- A real email service needs the order id too, so it can refuse to send again.
 CREATE TABLE sent_emails (
   order_id int PRIMARY KEY,
   sent_at  timestamptz NOT NULL DEFAULT now()

@@ -64,7 +64,7 @@ Owns everything else. Others may use, but not change:
 - `connectDatabase()` → `pg.Pool`, `connectRedis()` → ioredis client
 - `makeInvoice(order)` → `Promise<void>`: simulated wait
 - `sendEmail(db, order)` → `Promise<boolean>`: `false` if the order already got its email.
-  The table `sent_emails` has `order_id` as primary key, so one order can never get two.
+  The table `sent_emails` has `order_id` as primary key, so one order is never recorded twice.
 
 ## HTTP API
 

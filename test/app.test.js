@@ -49,6 +49,15 @@ test('the cart remembers products and counts them', async () => {
   assert.deepEqual(items, [{ productId: 5, quantity: 2 }]);
 });
 
+test('a body that is not JSON gives a JSON error', async () => {
+  const response = await fetch(`${url}/cart`, {
+    method: 'POST', headers: { 'content-type': 'application/json' }, body: '{bad',
+  });
+  assert.equal(response.status, 400);
+  assert.equal(response.headers.get('x-served-by'), 'copy-1');
+  assert.deepEqual(await response.json(), { error: 'Bad request' });
+});
+
 test('bad input gives 400', async () => {
   assert.equal((await fetch(`${url}/customers/abc/orders`)).status, 400);
   assert.equal((await fetch(`${url}/cart`)).status, 400);
