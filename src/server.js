@@ -12,6 +12,10 @@ const redis = connectRedis();
 const queue = config.useQueue ? createQueue(redis) : null;
 const cart = config.useRedisCart ? createRedisCart(redis) : createMemoryCart();
 
-createApp({ config, db, redis, queue, cart, copyName }).listen(3000, () => {
+const app = createApp({ config, db, redis, queue, cart, copyName });
+
+// backlog: how many new connections may wait in line. Node's normal 511 is too few
+// when 1,000 visitors arrive at once. The rest would be turned away.
+app.listen({ port: 3000, backlog: 4096 }, () => {
   console.log(`${copyName} is ready at step ${config.step}`);
 });
